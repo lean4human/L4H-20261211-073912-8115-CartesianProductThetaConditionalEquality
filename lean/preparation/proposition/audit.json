@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When the vertex count is zero the two real inequalities are inconsistent. For every positive vertex count both endpoints remain in the domain.",
+      "clause": "graph-and-real-domain",
+      "conclusion": "The parameter bounds guard the entire implication and semidefinite definitions. There is no graph regularity or integer parameter assumption.",
+      "definitions": "Every finite vertex set can be relabelled by Fin n, and the three semidefinite programs are invariant under simultaneous relabelling of matrix rows and columns.",
+      "dependencies": "The encoding uses the ordinary Mathlib simple graph, finite index type and real order. The source does not require a distinguished vertex ordering.",
+      "hypotheses": "The two bounds on the real parameter are inclusive, with the natural vertex count cast to the reals in the upper bound.",
+      "nonvacuity": "A graph on one vertex with parameter one is admissible, and a graph on two vertices also admits parameters strictly between one and two.",
+      "quantifiers": "The universal binders first choose the vertex count, then a simple graph on that many vertices, and then any real parameter.",
+      "scope_and_credit": "Section Seven, item two in the September version asks for all graphs and the full real interval. The positive integer scope belongs to the earlier Sinjorgo and Sotirov conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A simple graph has no loops, so its edge constraint does not impose zero diagonal entries. The product program adds its separate condition on the diagonal of the second matrix.",
+      "clause": "matrix-notation",
+      "conclusion": "The helpers supply the same real matrix spaces, zero pattern and objective pairing used by the paper in all three programs.",
+      "definitions": "The double sum is the inner product with the all-ones matrix. Graph adjacency detects exactly the entries retained by the Hadamard product with the adjacency matrix.",
+      "dependencies": "Mathlib matrix trace, matrix identity and positive semidefiniteness provide the underlying operations. The helpers make the objective and edge pattern explicit.",
+      "hypotheses": "Edges force zero entries in either orientation. The symmetry predicate identifies transpose entries, and the positive semidefinite order tests the matrix difference.",
+      "nonvacuity": "Scalar multiples of the identity are symmetric and satisfy the edge zero condition. Their objective is the scalar times the number of vertices.",
+      "quantifiers": "Indices range independently over all vertices for sums, symmetry and edge zero constraints, without a chosen orientation or index order.",
+      "scope_and_credit": "The matrix notation comes from the paper’s Notation and background section and is used in Equations Five, Six and Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one vertex the sole feasible matrix has its entry equal to one. No trace-one witness is needed on the empty graph because the parameter interval is empty.",
+      "clause": "ordinary-lovasz-theta",
+      "conclusion": "The supremum of the realized entry sums is the attained maximum in Equation Six because the feasible set is nonempty and compact.",
+      "definitions": "Positive semidefiniteness includes real symmetry. The trace is one, and the all-ones pairing sums every entry of the matrix.",
+      "dependencies": "Mathlib positive semidefiniteness and trace express the feasible domain. In finite dimensions, positive semidefiniteness and fixed trace bound all entries.",
+      "hypotheses": "The matrix must be positive semidefinite, the trace must be one, and the entries at adjacent vertex pairs must vanish.",
+      "nonvacuity": "On a nonempty graph the identity divided by the vertex count is a positive semidefinite feasible matrix with trace one.",
+      "quantifiers": "The objective-value set ranges over all real matrices on the fixed vertex set and all objective values realized by their feasible members.",
+      "scope_and_credit": "Equation Six gives the ordinary Lovász theta number with the edge zero convention of this paper and uses the graph itself.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter one the upper bound by the identity already follows from positive semidefiniteness and trace one. At the upper endpoint only the identity is feasible.",
+      "clause": "narasimhan-manber-theta",
+      "conclusion": "The supremum of all feasible entry sums is the attained Narasimhan–Manber optimum in Equation Five.",
+      "definitions": "Positive semidefiniteness of the matrix and of identity minus the matrix is exactly the stated lower and upper semidefinite order.",
+      "dependencies": "The subtraction in the positive semidefinite upper bound is matrix subtraction from the identity. The admissible domain makes the fixed-trace feasible set nonempty and compact.",
+      "hypotheses": "A feasible matrix is a positive semidefinite contraction whose trace equals the real parameter and whose graph-edge entries are zero.",
+      "nonvacuity": "The identity scaled by the parameter divided by the vertex count is feasible across the entire allowed interval.",
+      "quantifiers": "For each admissible real parameter the set ranges over all potential real symmetric feasible matrices and their realized objective values.",
+      "scope_and_credit": "Equation Five and the paragraph following it explicitly adopt this extension for real parameters. Narasimhan and Manber are credited for the generalized parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter one the second objective term vanishes and the first matrix is feasible for Equation Six. Every feasible first matrix at that endpoint admits the zero second matrix.",
+      "clause": "cartesian-product-sdp",
+      "conclusion": "The supremum of the feasible objective values gives the attained optimum of Equation Nine. For a noninteger parameter this optimum defines the product notation.",
+      "definitions": "The objective coefficients are the parameter and the parameter times one less than itself. The matrix difference and the indicated weighted sum are the two positive semidefinite constraints.",
+      "dependencies": "The two positive semidefinite constraints imply that the first matrix is positive semidefinite. The first matrix and the difference of the two matrices have fixed positive trace, so they and the second matrix are bounded in a closed feasible set.",
+      "hypotheses": "Only the first matrix has edge zeros. Only the second matrix has a zero diagonal. The parameter times the trace of the first matrix must equal one.",
+      "nonvacuity": "The identity divided by the product of the parameter and vertex count, together with a zero second matrix, is feasible for every admissible parameter.",
+      "quantifiers": "Both decision matrices range over all real matrices on the same vertex set, subject to symmetry. The parameter remains real even in the product notation.",
+      "scope_and_credit": "Equation Nine records the Gvozdenović and Laurent formulation for integers. Carli Silva, Coutinho, Oliveira, and Tunçel adopt that formulation for all reals in the stated interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parameter one satisfies the antecedent and gives equality by the endpoint reductions. The upper endpoint is included, and interior noninteger values are not rounded.",
+      "clause": "conditional-equality",
+      "conclusion": "The conclusion is equality of the two optima in the direction of the displayed implication. The affirmative proposition is frozen and can be refuted by negating it.",
+      "definitions": "The antecedent compares the Narasimhan–Manber value with the scaled ordinary Lovász value. The consequent compares the Cartesian product value with that same generalized value.",
+      "dependencies": "The proof obligation uses the three defined optimal values. Theorem Five settles a restricted graph class and its general upper bound makes the weak inequality automatic at saturation.",
+      "hypotheses": "Saturation of the scaled ordinary upper bound is an additional antecedent. There is no hypothesis that the separate product inequality is valid or that the graph has homogeneous coherence.",
+      "nonvacuity": "On a complete graph the ordinary theta value is one and the generalized value is the parameter, so saturation can also occur at interior noninteger parameters.",
+      "quantifiers": "The implication holds under the enclosing universal binders for the vertex count, simple graph, and real parameter in the closed interval.",
+      "scope_and_credit": "Item two expressly states this equality clause after the separate inequality. The real question is due to the four preprint authors, with Sinjorgo and Sotirov credited for Conjecture One at positive integers.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf605184230030e696ef8fd3ec639411c7c27268d34f5ca6c04ad75eac71a150",
+  "repository": "lean4human/L4H-20261211-073912-8115-CartesianProductThetaConditionalEquality",
+  "reviewer_operation": "site-review-1sCTMbWyh_hrU1XyiL0Dgv5xn2T96tkV4Sg7nRkuoLY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the full second item on page seventeen and its definitions on pages four and five. The affirmative target covers the real interval and both sides of the explicitly stated conditional equality. The preceding weak inequality is a separate clause. In the saturation case it already follows from the general upper bound by the scaled ordinary theta value proved inside Theorem Five. The theorem’s matching lower bound applies under the additional homogeneous partially coherent algebra hypothesis. The fourth item concerns convexity and a closed convex lower hull, with no corresponding assumption or conclusion in this target. The frozen manuscript, Lean encoding, and both decoded translations preserve these distinctions.",
+  "source_digest": "0b96aca2debdb9e261865adaddb20cf082ce2c0d963ecf4b4fa3c2c927059e11",
+  "target_id": "proposition"
+}

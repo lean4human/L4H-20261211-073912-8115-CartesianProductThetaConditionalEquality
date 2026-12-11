@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite simple graph $G$ on $n$ vertices and every real $k$ with $1\\le k\\le n$, does the following implication hold?",
+      "id": "graph-and-real-domain",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (k : ℝ), 1 ≤ k → k ≤ (n : ℝ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite simple undirected graph, with $n=|V|$, and let $k\\in\\mathbb R$ satisfy $1\\le k\\le n$. Write $\\mathbb S^V$ for the real symmetric matrices indexed by $V$, $A_G$ for the adjacency matrix, $I$ for the identity matrix, and $J$ for the all-ones matrix. Write $\\circ$ for entrywise multiplication and $\\langle J,X\\rangle=\\sum_{i,j\\in V}X_{ij}$. The relation $B\\succeq A$ means that $B-A$ is positive semidefinite.",
+      "id": "matrix-notation",
+      "lean_fragment": "    let sumEntries : Matrix (Fin n) (Fin n) ℝ → ℝ := fun X =>\n      Finset.sum Finset.univ (fun i => Finset.sum Finset.univ (fun j => X i j))\n    let edgeZeros : Matrix (Fin n) (Fin n) ℝ → Prop := fun X =>\n      ∀ i j, G.Adj i j → X i j = 0\n    let symmetric : Matrix (Fin n) (Fin n) ℝ → Prop := fun X =>\n      ∀ i j, X i j = X j i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\vartheta(G)\n &= \\max\\bigl\\{\\langle J,X\\rangle:\\ X\\in\\mathbb S^V,\\ X\\succeq0,\\ \n   A_G\\circ X=0,\\ \\operatorname{tr}X=1\\bigr\\},\\\\",
+      "id": "ordinary-lovasz-theta",
+      "lean_fragment": "    let theta : ℝ := sSup {t : ℝ | ∃ X : Matrix (Fin n) (Fin n) ℝ,\n      X.PosSemidef ∧ edgeZeros X ∧ X.trace = 1 ∧ t = sumEntries X}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\vartheta_k(G)\n &= \\max\\bigl\\{\\langle J,X\\rangle:\\ X\\in\\mathbb S^V,\\ 0\\preceq X\\preceq I,\\ \n   A_G\\circ X=0,\\ \\operatorname{tr}X=k\\bigr\\}.",
+      "id": "narasimhan-manber-theta",
+      "lean_fragment": "    let thetaFold : ℝ := sSup {t : ℝ | ∃ X : Matrix (Fin n) (Fin n) ℝ,\n      X.PosSemidef ∧ (1 - X).PosSemidef ∧ edgeZeros X ∧ X.trace = k ∧\n        t = sumEntries X}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Cartesian product value is defined for the entire real interval by the following semidefinite program.\n\n$$\n\\begin{aligned}\n\\vartheta(G\\square K_k)\n &= \\max_{X,Y\\in\\mathbb S^V}\\ \n    k\\langle J,X\\rangle+k(k-1)\\langle J,Y\\rangle\\\\\n &\\quad \\text{subject to}\\quad X-Y\\succeq 0,\\quad X+(k-1)Y\\succeq 0,\\\\\n &\\qquad\\qquad A_G\\circ X=0,\\quad I\\circ Y=0,\\quad k\\,\\operatorname{tr}X=1 .\n\\end{aligned}\n$$\n\nFor integer $k$ in this interval, this value is the Lovász theta number of the Cartesian product of $G$ with the complete graph $K_k$. For noninteger $k$, the notation denotes the displayed optimal value.",
+      "id": "cartesian-product-sdp",
+      "lean_fragment": "    let thetaProduct : ℝ := sSup {t : ℝ | ∃ X Y : Matrix (Fin n) (Fin n) ℝ,\n      symmetric X ∧ symmetric Y ∧ (X - Y).PosSemidef ∧\n        (X + (k - 1) • Y).PosSemidef ∧ edgeZeros X ∧\n        (∀ i, Y i i = 0) ∧ k * X.trace = 1 ∧\n        t = k * sumEntries X + k * (k - 1) * sumEntries Y}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\vartheta_k(G)=k\\,\\vartheta(G)\\quad\\Longrightarrow\\quad\n\\vartheta(G\\square K_k)=\\vartheta_k(G).\n$$",
+      "id": "conditional-equality",
+      "lean_fragment": "    thetaFold = k * theta → thetaProduct = thetaFold",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2da8b307cc4f3d904b11838b2f281b3131d987b2",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement isolates the conditional equality and spells out the three semidefinite optima. It includes every real parameter from one to the number of vertices, so a proof or a counterexample can settle the clause as the authors stated it.",
+      "credit": "Marcel K. Carli Silva, Gabriel Coutinho, Thiago Oliveira, and Levent Tunçel asked the real parameter question in the second item of their open questions. Sinjorgo and Sotirov proposed the integer version. The authors extend the Cartesian product formulation of Gvozdenović and Laurent and prove the equality for graphs whose adjacency matrices belong to homogeneous partially coherent algebras.",
+      "motivation": "The two semidefinite relaxations give bounds for graph coloring. The question asks whether the Cartesian product relaxation reaches the Narasimhan–Manber value whenever the latter reaches the upper bound given by scaling the ordinary Lovász theta number.",
+      "statement": "For every finite simple graph $G$ on $n$ vertices and every real $k$ with $1\\le k\\le n$, does the following implication hold?\n\n$$\n\\vartheta_k(G)=k\\,\\vartheta(G)\\quad\\Longrightarrow\\quad\n\\vartheta(G\\square K_k)=\\vartheta_k(G).\n$$\n\nUse the semidefinite-programming extension of the Cartesian product theta value described below for all admissible real parameters.",
+      "title": "Conditional equality for Cartesian product theta"
+    },
+    "zh": {
+      "contribution": "形式化单独陈述条件取等子句，明确三个半定规划的最优值。实参数从一到顶点数，两端均包含，因此证明或反例都可以直接回答原文的这个子问。",
+      "credit": "Marcel K. Carli Silva、Gabriel Coutinho、Thiago Oliveira 与 Levent Tunçel 在开放问题第二项提出实参数问题。Sinjorgo 与 Sotirov 先提出了整数参数版本。论文作者延拓了 Gvozdenović 与 Laurent 的笛卡尔积半定规划，并在邻接矩阵属于齐次部分相干代数的图类中证明了取等。",
+      "motivation": "这两种半定松弛都用于给图的染色参数提供界。问题要判定，当 Narasimhan–Manber 参数达到按实参数缩放的普通 Lovász theta 上界时，笛卡尔积的松弛值是否也达到该值。",
+      "statement": "对任意有 $n$ 个顶点的有限简单图 $G$ 和每个满足 $1\\le k\\le n$ 的实数 $k$，下列蕴含是否成立？\n\n$$\n\\vartheta_k(G)=k\\,\\vartheta(G)\\quad\\Longrightarrow\\quad\n\\vartheta(G\\square K_k)=\\vartheta_k(G).\n$$\n\n对每个允许的实参数，笛卡尔积的 theta 值均按下文的半定规划延拓定义。",
+      "title": "笛卡尔积的 Lovász theta 值的条件取等"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-073912-8115-CartesianProductThetaConditionalEquality",
+  "review_scope": {
+    "boundary_cases": "The empty graph has no parameter in range. The interval is closed for nonempty graphs. At one both generalized values reduce to ordinary theta, and the vertex count endpoint is part of the target.",
+    "correspondence": {
+      "conclusion": "Under saturation the target asks whether the real Cartesian product optimum equals the Narasimhan–Manber optimum. The Lean final arrow has precisely this antecedent and consequent.",
+      "correspondence": "After relabelling vertices by the finite index type, the nested sums give the all-ones pairing, and the matrix predicates reproduce every constraint in the printed semidefinite programs. Compactness ensures that the suprema are the displayed maxima.",
+      "definitions": "Equations Five and Six on page four define the Narasimhan–Manber and ordinary Lovász optima. Equation Nine on page five and its following paragraph define the product optimum at every admissible real parameter.",
+      "hypotheses": "The graph is finite, simple and undirected. The real parameter is at least one and at most the number of vertices. The implication further assumes saturation of the scaled ordinary theta upper bound.",
+      "reviewer": "site-review-1sCTMbWyh_hrU1XyiL0Dgv5xn2T96tkV4Sg7nRkuoLY",
+      "scope": "This registration is the conditional equality in the second item. The same item’s general weak inequality and the fourth item’s orthonormal representation questions retain separate source coordinates.",
+      "source_statement": "The second item of Section Seven on page seventeen of the September preprint expressly asks whether the conjecture, including its conditional equality clause, holds for every graph and real parameter in the stated interval."
+    },
+    "dependencies": "The target imports Mathlib and explicitly defines its objective-value sets. Finite-dimensional compactness justifies the maximum interpretation. No theorem proving the source claim or the earlier convexity question is assumed.",
+    "domains": "The graph has an arbitrary natural number of vertices, and every finite simple undirected graph admits the chosen finite indexing. The parameter and the symmetric matrix entries are real.",
+    "nonvacuity": "Diagonal matrices give feasible points in every program whenever the parameter is admissible. The saturation premise holds at one and is also attained at interior noninteger parameters on complete graphs.",
+    "preparer": "site-publication-2da8b307cc4f3d904b11838b2f281b3131d987b2",
+    "reviewer": "site-review-1sCTMbWyh_hrU1XyiL0Dgv5xn2T96tkV4Sg7nRkuoLY",
+    "source_sha256": "0b96aca2debdb9e261865adaddb20cf082ce2c0d963ecf4b4fa3c2c927059e11",
+    "target_digest": "56ce6102fb6206f9fb55ce0523ea53e049d9dcd87a4d7cd8ca22233b07f7a1a8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcel K. Carli Silva",
+      "Gabriel Coutinho",
+      "Thiago Oliveira",
+      "Levent Tunçel"
+    ],
+    "locator": "Section Seven, Open questions, item two, conditional equality clause, page seventeen.",
+    "path": "README.md",
+    "prior_credit": "Sinjorgo and Sotirov posed the conjecture for positive integers. Carli Silva, Coutinho, Oliveira, and Tunçel explicitly asked about real parameters using the semidefinite program obtained from the formulation of Gvozdenović and Laurent. Theorem Five proves equality when the adjacency matrix belongs to a homogeneous partially coherent algebra.",
+    "revision": "2da8b307cc4f3d904b11838b2f281b3131d987b2",
+    "sha256": "0b96aca2debdb9e261865adaddb20cf082ce2c0d963ecf4b4fa3c2c927059e11"
+  },
+  "source_digest": "0b96aca2debdb9e261865adaddb20cf082ce2c0d963ecf4b4fa3c2c927059e11",
+  "sources": {
+    "README.md": {
+      "sha256": "0b96aca2debdb9e261865adaddb20cf082ce2c0d963ecf4b4fa3c2c927059e11"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (k : ℝ), 1 ≤ k → k ≤ (n : ℝ) →\n    let sumEntries : Matrix (Fin n) (Fin n) ℝ → ℝ := fun X =>\n      Finset.sum Finset.univ (fun i => Finset.sum Finset.univ (fun j => X i j))\n    let edgeZeros : Matrix (Fin n) (Fin n) ℝ → Prop := fun X =>\n      ∀ i j, G.Adj i j → X i j = 0\n    let symmetric : Matrix (Fin n) (Fin n) ℝ → Prop := fun X =>\n      ∀ i j, X i j = X j i\n    let theta : ℝ := sSup {t : ℝ | ∃ X : Matrix (Fin n) (Fin n) ℝ,\n      X.PosSemidef ∧ edgeZeros X ∧ X.trace = 1 ∧ t = sumEntries X}\n    let thetaFold : ℝ := sSup {t : ℝ | ∃ X : Matrix (Fin n) (Fin n) ℝ,\n      X.PosSemidef ∧ (1 - X).PosSemidef ∧ edgeZeros X ∧ X.trace = k ∧\n        t = sumEntries X}\n    let thetaProduct : ℝ := sSup {t : ℝ | ∃ X Y : Matrix (Fin n) (Fin n) ℝ,\n      symmetric X ∧ symmetric Y ∧ (X - Y).PosSemidef ∧\n        (X + (k - 1) • Y).PosSemidef ∧ edgeZeros X ∧\n        (∀ i, Y i i = 0) ∧ k * X.trace = 1 ∧\n        t = k * sumEntries X + k * (k - 1) * sumEntries Y}\n    thetaFold = k * theta → thetaProduct = thetaFold\n",
+    "state": "preparing",
+    "target_digest": "56ce6102fb6206f9fb55ce0523ea53e049d9dcd87a4d7cd8ca22233b07f7a1a8"
+  },
+  "target_id": "proposition"
+}
